@@ -165,6 +165,10 @@ class BaseDevice(ABC):
             return PreparedData(int(data["params"]["status"]) == 1, None, data)
         return PreparedData(None, None, data)
 
+    def normalize_params(self, params: dict[str, Any]) -> dict[str, Any]:
+        """Hook to add alias keys to flat params; used for quota/all results and pushes."""
+        return params
+
     def _prepare_data(self, raw_data: bytes) -> dict[str, Any]:
         try:
             try:

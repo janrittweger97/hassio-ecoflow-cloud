@@ -74,7 +74,8 @@ class EcoflowPublicApiClient(EcoflowApiClient):
             try:
                 raw = await self.call_api("/device/quota/all", {"sn": sn})
                 if "data" in raw:
-                    self.devices[sn].data.add_data(PreparedData(None, {"params": raw["data"]}, raw, False))
+                    params = self.devices[sn].normalize_params(raw["data"])
+                    self.devices[sn].data.add_data(PreparedData(None, {"params": params}, raw, False))
             except Exception:
                 _LOGGER.exception("Error retrieving %s", sn)
 

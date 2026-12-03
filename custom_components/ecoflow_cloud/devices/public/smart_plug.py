@@ -12,8 +12,11 @@ from custom_components.ecoflow_cloud.number import BrightnessLevelEntity
 from custom_components.ecoflow_cloud.sensor import (
     DeciwattsSensorEntity,
     MilliampSensorEntity,
+    MiscSensorEntity,
+    SignalStrengthSensorEntity,
     TempSensorEntity,
     VoltSensorEntity,
+    WattsSensorEntity,
 )
 from custom_components.ecoflow_cloud.switch import EnabledEntity
 
@@ -25,6 +28,10 @@ class SmartPlug(BaseDevice):
             VoltSensorEntity(client, self, "2_1.volt", const.VOLT),
             MilliampSensorEntity(client, self, "2_1.current", const.CURRENT).attr("2_1.maxCur", const.MAX_CURRENT, 0),
             DeciwattsSensorEntity(client, self, "2_1.watts", const.POWER),
+            # Read-only additions of the personal fork (diagnostic).
+            WattsSensorEntity(client, self, "2_1.maxWatts", "Max Power", False),
+            MiscSensorEntity(client, self, "2_1.runTime", "Run Time", False),
+            SignalStrengthSensorEntity(client, self, "2_1.parentWifiRssi", "Wi-Fi Signal Strength"),
         ]
 
     def numbers(self, client: EcoflowApiClient) -> list[NumberEntity]:

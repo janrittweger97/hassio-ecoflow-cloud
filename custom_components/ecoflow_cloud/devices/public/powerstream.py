@@ -31,6 +31,8 @@ from custom_components.ecoflow_cloud.sensor import (
     MiscSensorEntity,
     QuotaScheduledStatusSensorEntity,
     RemainSensorEntity,
+    SignalStrengthSensorEntity,
+    CounterSensorEntity,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -97,6 +99,17 @@ class PowerStream(BaseDevice):
             MiscSensorEntity(client, self, "20_1.wirelessWarnCode", "Wireless Warning Code", False),
             MiscSensorEntity(client, self, "20_1.invBrightness", "LED Brightness", False),
             MiscSensorEntity(client, self, "20_1.heartbeatFrequency", "Heartbeat Frequency", False),
+            # Read-only additions of the personal fork: demand and grid values used by the app's
+            # smart mode, and the Wi-Fi/cloud link quality (diagnostic).
+            DeciwattsSensorEntity(client, self, "20_1.invDemandWatts", "Inverter Demand Watts"),
+            DeciwattsSensorEntity(client, self, "20_1.spaceDemandWatts", "Space Demand Watts", False),
+            DeciwattsSensorEntity(client, self, "20_1.gridConsWatts", "Grid Consumption Watts", False),
+            MiscSensorEntity(client, self, "20_1.feedProtect", "Feed Protect", False),
+            MiscSensorEntity(client, self, "20_1.supplyPriority", "Supply Priority", False),
+            SignalStrengthSensorEntity(client, self, "20_1.wifiRssi", "Wi-Fi Signal Strength"),
+            CounterSensorEntity(client, self, "20_1.eventInfo.mqttErrorCount", "Cloud Connection Errors"),
+            CounterSensorEntity(client, self, "20_1.eventInfo.mqttSuccessCount", "Cloud Connections"),
+            CounterSensorEntity(client, self, "20_1.eventInfo.wifiErrorCount", "Wi-Fi Errors"),
             self._status_sensor(client),
         ]
 

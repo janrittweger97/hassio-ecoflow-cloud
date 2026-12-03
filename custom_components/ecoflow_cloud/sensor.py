@@ -16,6 +16,7 @@ from homeassistant.components.sensor import (  # pyright: ignore[reportMissingIm
 from homeassistant.config_entries import ConfigEntry  # pyright: ignore[reportMissingImports]
 from homeassistant.const import (  # pyright: ignore[reportMissingImports]
     PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
     UnitOfElectricCurrent,
@@ -131,6 +132,41 @@ class FanSensorEntity(BaseSensorEntity):
 
 class MiscSensorEntity(BaseSensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+
+class SignalStrengthSensorEntity(BaseSensorEntity):
+    """Wi-Fi signal strength reported by the device, in dBm."""
+
+    _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+
+class CounterSensorEntity(BaseSensorEntity):
+    """Monotonic diagnostic counter (for example connection error counts)."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING
+
+
+class PlainPercentSensorEntity(BaseSensorEntity):
+    """Percentage that is not a battery charge (for example a fuel level)."""
+
+    _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+
+class LongRemainSensorEntity(BaseSensorEntity):
+    """Remaining time in minutes without the 5000 minute cap of RemainSensorEntity."""
+
+    _attr_device_class = SensorDeviceClass.DURATION
+    _attr_native_unit_of_measurement = UnitOfTime.MINUTES
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def _update_value(self, val: Any) -> Any:
+        ival = max(int(val), 0)
+        return super()._update_value(ival)
 
 
 class DcModeStateSensorEntity(MiscSensorEntity):
