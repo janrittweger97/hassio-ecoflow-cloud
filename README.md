@@ -1,3 +1,5 @@
+> **Personal fork.** This is a personal fork of [tolwi/hassio-ecoflow-cloud](https://github.com/tolwi/hassio-ecoflow-cloud) based on release v1.7.2. It only adds read-only sensors for the public API (Smart Generator values reported by the DELTA 2 Max, the generator auto start/stop levels, PowerStream link quality and demand values, Smart Plug details). Use the upstream project for anything else; this fork will be dropped once upstream covers these values.
+
 # EcoFlow Cloud Integration for Home Assistant
 [![GitHub release](https://img.shields.io/github/release/tolwi/hassio-ecoflow-cloud?include_prereleases=&sort=semver&color=blue)](https://github.com/tolwi/hassio-ecoflow-cloud/releases/)
 [![issues - hassio-ecoflow-cloud](https://img.shields.io/github/issues/tolwi/hassio-ecoflow-cloud)](https://github.com/tolwi/hassio-ecoflow-cloud/issues)
